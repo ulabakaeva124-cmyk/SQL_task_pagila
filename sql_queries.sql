@@ -11,14 +11,14 @@ ORDER BY amount DESC;
 
 SELECT first_name,
 	last_name,
-	SUM(payment.amount) AS amount
+	COUNT(rental_id) AS amount
 FROM
 	payment
 	INNER JOIN rental USING(rental_id)
 	INNER JOIN inventory USING(inventory_id)
 	INNER JOIN film_actor USING(film_id)
 	INNER JOIN actor USING(actor_id)
-GROUP BY first_name, last_name
+GROUP BY first_name, last_name, actor_id
 ORDER BY amount DESC
 LIMIT 10;
 
@@ -54,7 +54,7 @@ FROM category
 	INNER JOIN film_actor USING(film_id)
 	INNER JOIN actor USING(actor_id)
 WHERE category.name = 'Children'
-GROUP BY first_name, last_name
+GROUP BY first_name, last_name, actor_id
 )
 SELECT first_name, last_name, amount
 FROM amount_of_films
@@ -83,7 +83,7 @@ FROM category c
 	INNER JOIN customer USING(customer_id)
 	INNER JOIN address USING(address_id)
 	INNER JOIN city USING(city_id)
-WHERE city LIKE 'a%' OR city LIKE '%-%'
+WHERE city ILIKE 'a%' OR city LIKE '%-%'
 GROUP BY city, name
 ORDER BY rental_time DESC
 	
