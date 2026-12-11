@@ -6,7 +6,7 @@ This repository contains the solution for the SQL practical task using the Pagil
 1. Output the number of movies in each category, sorted descending: 
 ![1](screenshots/1.png)
 2. Output the 10 actors whose movies rented the most, sorted in descending order:
-![img.png](screenshots/2 new.png)
+![2](screenshots/2.png)
 3. Output the category of movies on which the most money was spent:
 ![3](screenshots/3.png)
 4. Print the names of movies that are not in the inventory. Write a query without using the IN operator:
